@@ -1,43 +1,71 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
-</head>
-<body>
-  <div class="control-container">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Data Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
     <h1>Data Dashboard</h1>
+
     <div class="controls">
-      <button>Load Dashboard</button>
-      <button>Refresh Data</button>
-      <button>Toggle Mode</button>
-    </div>
-  </div>
-
-  <div class="status-panel">
-    <p>Current Mode: </p>
-    <div class="panel-info">
-      <p>Request States: </p>
-      <p>Last Request Time: </p>
-      <p>Number of Successful/Failed Requests: </p>
-      <p>Last Error Message: </p>
+      <button id="loadBtn">Load Dashboard</button>
+      <button id="refreshBtn">Refresh</button>
+      <button id="toggleBtn">Toggle Mode</button>
     </div>
 
-    <div class="dataviews">
-      <div class="users">
-        <h2></h2>
-      </div>
-      <div class="posts">
-
-      </div>
-      <div class="comments">
-
+    <div class="status-panel">
+      <h3>Status Panel</h3>
+      <div class="status-grid">
+        <p><strong>Mode:</strong> <span id="mode">Async/Await</span></p>
+        <p><strong>State:</strong> <span id="state">idle</span></p>
+        <p><strong>Last Request:</strong> <span id="time">—</span></p>
+        <p><strong>Success / Fail:</strong> <span id="count">0 / 0</span></p>
+        <p><strong>Last Error:</strong> <span id="error">—</span></p>
       </div>
     </div>
-  </div>
 
-  <script src="async.js"></script>
+    <div class="test-section">
+      <h3>🧪 Test Scenarios</h3>
+      <div class="test-buttons">
+        <button id="testNormal">✓ Normal Load</button>
+        <button id="test404">⚠ 404 Error</button>
+        <button id="test500">⚠ 500 Error</button>
+        <button id="testTimeout">⏱ Timeout</button>
+        <button id="testPartial">⚡ Partial Failure</button>
+        <button id="testBadJSON">📝 Invalid JSON</button>
+      </div>
+    </div>
 
-</body>
+    <div class="data">
+      <div class="data-card">
+        <h2>Users</h2>
+        <ul id="users">
+          <li class="empty-state">No data loaded</li>
+        </ul>
+      </div>
+
+      <div class="data-card">
+        <h2>Posts</h2>
+        <ul id="posts">
+          <li class="empty-state">No data loaded</li>
+        </ul>
+        <div class="pagination">
+          <button id="prevPosts">← Prev</button>
+          <span id="postPage">Page 1</span>
+          <button id="nextPosts">Next →</button>
+        </div>
+      </div>
+
+      <div class="data-card">
+        <h2>Comments</h2>
+        <ul id="comments">
+          <li class="empty-state">Select a post to view comments</li>
+        </ul>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
 </html>
